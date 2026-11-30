@@ -1,0 +1,15 @@
+INPUT COMMANDS
+stats
+find 1001
+quit
+
+STDOUT
+Library Inventory | 29 books loaded
+Type help for commands. Changes are in memory until you export.
+> Total: 29 | Available: 22 | Checked out: 7
+> 1001 | River Trail Guide | Sam Reed | 2020 | Checked out
+> Goodbye.
+
+STDERR
+
+EXIT CODE: 0

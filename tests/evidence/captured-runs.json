@@ -1,0 +1,56 @@
+{
+  "normal-session": {
+    "commands": "stats\nfind 1001\ncheckout 1001\nfind 1001\nstats\nreturn 1001\nremove 1030\nstats\nquit\n",
+    "stdout": "Library Inventory | 30 books loaded\nType help for commands. Changes are in memory until you export.\n> Total: 30 | Available: 24 | Checked out: 6\n> 1001 | River Trail Guide | Sam Reed | 2020 | Available\n> Checked out.\n> 1001 | River Trail Guide | Sam Reed | 2020 | Checked out\n> Total: 30 | Available: 23 | Checked out: 7\n> Returned.\n> Removed.\n> Total: 29 | Available: 24 | Checked out: 5\n> Goodbye.\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "boundary-session": {
+    "commands": "find 9999\ncheckout 1001\ncheckout 1001\nreturn 1001\nreturn 1001\ncheckout abc\nremove 1001 extra\nstats\nquit\n",
+    "stdout": "Library Inventory | 30 books loaded\nType help for commands. Changes are in memory until you export.\n> Book not found.\n> Checked out.\n> Book is already checked out.\n> Returned.\n> Book is already available.\n> Error: Expected a positive integer within int range\n> Error: Expected a positive integer within int range\n> Total: 30 | Available: 24 | Checked out: 6\n> Goodbye.\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "empty-library": {
+    "commands": "list\nstats\nquit\n",
+    "stdout": "Library Inventory | 0 books loaded\nType help for commands. Changes are in memory until you export.\n> The library is empty.\n> Total: 0 | Available: 0 | Checked out: 0\n> Goodbye.\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "duplicate-data": {
+    "commands": "",
+    "stdout": "",
+    "stderr": "Error: Line 3: Duplicate book ID\n",
+    "exit_code": 1
+  },
+  "invalid-data": {
+    "commands": "",
+    "stdout": "",
+    "stderr": "Error: Line 2: Availability must be true or false\n",
+    "exit_code": 1
+  },
+  "tests": {
+    "commands": "",
+    "stdout": "Running main() from /Users/martinrodriguez/coursework/csci2270/project-martinacho22/build/_deps/googletest-src/googletest/src/gtest_main.cc\n[==========] 114 tests from 20 test suites ran. (3 ms total)\n[  PASSED  ] 114 tests.\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "integration-tests": {
+    "commands": "",
+    "stdout": "",
+    "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.062s\n\nOK\n",
+    "exit_code": 0
+  },
+  "export": {
+    "commands": "checkout 1001\nremove 1002\nexport /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv\nexport /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv\nquit\n",
+    "stdout": "Library Inventory | 30 books loaded\nType help for commands. Changes are in memory until you export.\n> Checked out.\n> Removed.\n> Exported 29 books to /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv\n> Error: Cannot create new file (path may already exist): /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv\n> Goodbye.\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "reload": {
+    "commands": "stats\nfind 1001\nquit\n",
+    "stdout": "Library Inventory | 29 books loaded\nType help for commands. Changes are in memory until you export.\n> Total: 29 | Available: 22 | Checked out: 7\n> 1001 | River Trail Guide | Sam Reed | 2020 | Checked out\n> Goodbye.\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,10 @@
+INPUT COMMANDS
+
+STDOUT
+Running main() from /Users/martinrodriguez/coursework/csci2270/project-martinacho22/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] 114 tests from 20 test suites ran. (3 ms total)
+[  PASSED  ] 114 tests.
+
+STDERR
+
+EXIT CODE: 0

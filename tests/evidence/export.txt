@@ -1,0 +1,19 @@
+INPUT COMMANDS
+checkout 1001
+remove 1002
+export /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv
+export /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv
+quit
+
+STDOUT
+Library Inventory | 30 books loaded
+Type help for commands. Changes are in memory until you export.
+> Checked out.
+> Removed.
+> Exported 29 books to /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv
+> Error: Cannot create new file (path may already exist): /var/folders/7h/x_gw7j6n563_d848glqpmk280000gn/T/library-demo-pbd0nu3u/saved.csv
+> Goodbye.
+
+STDERR
+
+EXIT CODE: 0

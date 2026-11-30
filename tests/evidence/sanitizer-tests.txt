@@ -1,0 +1,235 @@
+Test project /Users/martinrodriguez/coursework/csci2270/project-martinacho22/build-sanitize
+        Start   1: BookValidation.AcceptsValidRecord
+  1/115 Test   #1: BookValidation.AcceptsValidRecord ..............................................   Passed    0.10 sec
+        Start   2: BookValidation.RejectsZeroId
+  2/115 Test   #2: BookValidation.RejectsZeroId ...................................................   Passed    0.08 sec
+        Start   3: BookValidation.RejectsNegativeId
+  3/115 Test   #3: BookValidation.RejectsNegativeId ...............................................   Passed    0.08 sec
+        Start   4: BookValidation.RejectsBlankTitle
+  4/115 Test   #4: BookValidation.RejectsBlankTitle ...............................................   Passed    0.09 sec
+        Start   5: BookValidation.RejectsEmptyAuthor
+  5/115 Test   #5: BookValidation.RejectsEmptyAuthor ..............................................   Passed    0.08 sec
+        Start   6: BookValidation.RejectsControlCharacters
+  6/115 Test   #6: BookValidation.RejectsControlCharacters ........................................   Passed    0.08 sec
+        Start   7: BookValidation.RejectsYearZero
+  7/115 Test   #7: BookValidation.RejectsYearZero .................................................   Passed    0.08 sec
+        Start   8: BookValidation.RejectsYearAboveRange
+  8/115 Test   #8: BookValidation.RejectsYearAboveRange ...........................................   Passed    0.09 sec
+        Start   9: BookValidation.AcceptsYearBoundaries
+  9/115 Test   #9: BookValidation.AcceptsYearBoundaries ...........................................   Passed    0.08 sec
+        Start  10: InventoryAdd.StartsEmpty
+ 10/115 Test  #10: InventoryAdd.StartsEmpty .......................................................   Passed    0.08 sec
+        Start  11: InventoryAdd.AcceptsValidBook
+ 11/115 Test  #11: InventoryAdd.AcceptsValidBook ..................................................   Passed    0.08 sec
+        Start  12: InventoryAdd.IncrementsSize
+ 12/115 Test  #12: InventoryAdd.IncrementsSize ....................................................   Passed    0.09 sec
+        Start  13: InventoryAdd.RejectsDuplicateId
+ 13/115 Test  #13: InventoryAdd.RejectsDuplicateId ................................................   Passed    0.09 sec
+        Start  14: InventoryAdd.DuplicateDoesNotIncreaseSize
+ 14/115 Test  #14: InventoryAdd.DuplicateDoesNotIncreaseSize ......................................   Passed    0.09 sec
+        Start  15: InventoryAdd.RejectsInvalidBook
+ 15/115 Test  #15: InventoryAdd.RejectsInvalidBook ................................................   Passed    0.08 sec
+        Start  16: InventoryFind.ReturnsMatchingBook
+ 16/115 Test  #16: InventoryFind.ReturnsMatchingBook ..............................................   Passed    0.09 sec
+        Start  17: InventoryFind.ReportsMissingId
+ 17/115 Test  #17: InventoryFind.ReportsMissingId .................................................   Passed    0.08 sec
+        Start  18: InventoryFind.DuplicateKeepsOriginalTitle
+ 18/115 Test  #18: InventoryFind.DuplicateKeepsOriginalTitle ......................................   Passed    0.08 sec
+        Start  19: InventoryFind.ReturnedCopyCannotMutateStoredBook
+ 19/115 Test  #19: InventoryFind.ReturnedCopyCannotMutateStoredBook ...............................   Passed    0.08 sec
+        Start  20: InventoryCount.EmptyLibraryHasNoAvailableBooks
+ 20/115 Test  #20: InventoryCount.EmptyLibraryHasNoAvailableBooks .................................   Passed    0.09 sec
+        Start  21: InventoryCount.ExcludesCheckedOutBooks
+ 21/115 Test  #21: InventoryCount.ExcludesCheckedOutBooks .........................................   Passed    0.08 sec
+        Start  22: InventoryCount.ReflectsCheckout
+ 22/115 Test  #22: InventoryCount.ReflectsCheckout ................................................   Passed    0.08 sec
+        Start  23: InventoryCount.ReflectsReturn
+ 23/115 Test  #23: InventoryCount.ReflectsReturn ..................................................   Passed    0.08 sec
+        Start  24: InventoryList.HandlesEmptyLibrary
+ 24/115 Test  #24: InventoryList.HandlesEmptyLibrary ..............................................   Passed    0.08 sec
+        Start  25: InventoryList.SortsIdsRegardlessOfInsertionOrder
+ 25/115 Test  #25: InventoryList.SortsIdsRegardlessOfInsertionOrder ...............................   Passed    0.08 sec
+        Start  26: InventoryRemove.ReportsExistingBookRemoved
+ 26/115 Test  #26: InventoryRemove.ReportsExistingBookRemoved .....................................   Passed    0.08 sec
+        Start  27: InventoryRemove.RemovedBookCannotBeFound
+ 27/115 Test  #27: InventoryRemove.RemovedBookCannotBeFound .......................................   Passed    0.09 sec
+        Start  28: InventoryRemove.ReportsMissingBook
+ 28/115 Test  #28: InventoryRemove.ReportsMissingBook .............................................   Passed    0.08 sec
+        Start  29: InventoryRemove.AllowsReusingDeletedId
+ 29/115 Test  #29: InventoryRemove.AllowsReusingDeletedId .........................................   Passed    0.08 sec
+        Start  30: InventoryCheckout.SucceedsForAvailableBook
+ 30/115 Test  #30: InventoryCheckout.SucceedsForAvailableBook .....................................   Passed    0.08 sec
+        Start  31: InventoryCheckout.MarksBookUnavailable
+ 31/115 Test  #31: InventoryCheckout.MarksBookUnavailable .........................................   Passed    0.08 sec
+        Start  32: InventoryCheckout.RejectsRepeatedCheckout
+ 32/115 Test  #32: InventoryCheckout.RejectsRepeatedCheckout ......................................   Passed    0.08 sec
+        Start  33: InventoryCheckout.ReportsMissingId
+ 33/115 Test  #33: InventoryCheckout.ReportsMissingId .............................................   Passed    0.09 sec
+        Start  34: InventoryReturn.SucceedsForCheckedOutBook
+ 34/115 Test  #34: InventoryReturn.SucceedsForCheckedOutBook ......................................   Passed    0.09 sec
+        Start  35: InventoryReturn.MakesBookAvailableAgain
+ 35/115 Test  #35: InventoryReturn.MakesBookAvailableAgain ........................................   Passed    0.08 sec
+        Start  36: InventoryReturn.RejectsReturnOfAvailableBook
+ 36/115 Test  #36: InventoryReturn.RejectsReturnOfAvailableBook ...................................   Passed    0.08 sec
+        Start  37: InventoryReturn.ReportsMissingId
+ 37/115 Test  #37: InventoryReturn.ReportsMissingId ...............................................   Passed    0.08 sec
+        Start  38: CsvFields.SplitsPlainFields
+ 38/115 Test  #38: CsvFields.SplitsPlainFields ....................................................   Passed    0.08 sec
+        Start  39: CsvFields.KeepsCommaInsideQuotedField
+ 39/115 Test  #39: CsvFields.KeepsCommaInsideQuotedField ..........................................   Passed    0.08 sec
+        Start  40: CsvFields.DecodesDoubledQuotes
+ 40/115 Test  #40: CsvFields.DecodesDoubledQuotes .................................................   Passed    0.08 sec
+        Start  41: CsvFields.PreservesEmptyTrailingField
+ 41/115 Test  #41: CsvFields.PreservesEmptyTrailingField ..........................................   Passed    0.08 sec
+        Start  42: CsvFields.RejectsUnclosedQuote
+ 42/115 Test  #42: CsvFields.RejectsUnclosedQuote .................................................   Passed    0.08 sec
+        Start  43: CsvFields.RejectsTextAfterClosingQuote
+ 43/115 Test  #43: CsvFields.RejectsTextAfterClosingQuote .........................................   Passed    0.08 sec
+        Start  44: CsvFields.RejectsQuoteInPlainField
+ 44/115 Test  #44: CsvFields.RejectsQuoteInPlainField .............................................   Passed    0.08 sec
+        Start  45: CsvFields.RejectsEmbeddedNewline
+ 45/115 Test  #45: CsvFields.RejectsEmbeddedNewline ...............................................   Passed    0.08 sec
+        Start  46: CsvBook.ReadsAvailableStatus
+ 46/115 Test  #46: CsvBook.ReadsAvailableStatus ...................................................   Passed    0.08 sec
+        Start  47: CsvBook.ReadsCheckedOutStatus
+ 47/115 Test  #47: CsvBook.ReadsCheckedOutStatus ..................................................   Passed    0.08 sec
+        Start  48: CsvBook.ReadsQuotedTitle
+ 48/115 Test  #48: CsvBook.ReadsQuotedTitle .......................................................   Passed    0.08 sec
+        Start  49: CsvWrite.WritesHeaderForEmptyLibrary
+ 49/115 Test  #49: CsvWrite.WritesHeaderForEmptyLibrary ...........................................   Passed    0.08 sec
+        Start  50: CsvWrite.EscapesQuotesAndCommas
+ 50/115 Test  #50: CsvWrite.EscapesQuotesAndCommas ................................................   Passed    0.08 sec
+        Start  51: CsvWrite.RoundTripPreservesCheckout
+ 51/115 Test  #51: CsvWrite.RoundTripPreservesCheckout ............................................   Passed    0.08 sec
+        Start  52: CsvWrite.ReportsFailedOutputStream
+ 52/115 Test  #52: CsvWrite.ReportsFailedOutputStream .............................................   Passed    0.09 sec
+        Start  53: CsvLoad.LoadsEveryRecord
+ 53/115 Test  #53: CsvLoad.LoadsEveryRecord .......................................................   Passed    0.09 sec
+        Start  54: CsvLoad.AcceptsHeaderOnlyAsEmptyLibrary
+ 54/115 Test  #54: CsvLoad.AcceptsHeaderOnlyAsEmptyLibrary ........................................   Passed    0.09 sec
+        Start  55: CsvLoad.RejectsEmptyFile
+ 55/115 Test  #55: CsvLoad.RejectsEmptyFile .......................................................   Passed    0.08 sec
+        Start  56: CsvLoad.RejectsWrongHeader
+ 56/115 Test  #56: CsvLoad.RejectsWrongHeader .....................................................   Passed    0.08 sec
+        Start  57: CsvLoad.RejectsDuplicateId
+ 57/115 Test  #57: CsvLoad.RejectsDuplicateId .....................................................   Passed    0.09 sec
+        Start  58: CsvLoad.AcceptsWindowsLineEndings
+ 58/115 Test  #58: CsvLoad.AcceptsWindowsLineEndings ..............................................   Passed    0.09 sec
+        Start  59: CsvLoad.AcceptsLastRowWithoutNewline
+ 59/115 Test  #59: CsvLoad.AcceptsLastRowWithoutNewline ...........................................   Passed    0.09 sec
+        Start  60: CsvLoad.FailedLoadDoesNotReplaceExistingInventory
+ 60/115 Test  #60: CsvLoad.FailedLoadDoesNotReplaceExistingInventory ..............................   Passed    0.08 sec
+        Start  61: CsvLoad.ErrorIdentifiesTheBadLine
+ 61/115 Test  #61: CsvLoad.ErrorIdentifiesTheBadLine ..............................................   Passed    0.08 sec
+        Start  62: PositiveInteger.AcceptsPositiveValue
+ 62/115 Test  #62: PositiveInteger.AcceptsPositiveValue ...........................................   Passed    0.09 sec
+        Start  63: PositiveInteger.AcceptsMaximumInt
+ 63/115 Test  #63: PositiveInteger.AcceptsMaximumInt ..............................................   Passed    0.10 sec
+        Start  64: FileTest.MissingInputReportsError
+ 64/115 Test  #64: FileTest.MissingInputReportsError ..............................................   Passed    0.08 sec
+        Start  65: FileTest.ExportsAndReloadsInventory
+ 65/115 Test  #65: FileTest.ExportsAndReloadsInventory ............................................   Passed    0.09 sec
+        Start  66: FileTest.RefusesToOverwriteExistingFile
+ 66/115 Test  #66: FileTest.RefusesToOverwriteExistingFile ........................................   Passed    0.09 sec
+        Start  67: FileTest.ExistingDataSurvivesFailedExport
+ 67/115 Test  #67: FileTest.ExistingDataSurvivesFailedExport ......................................   Passed    0.09 sec
+        Start  68: FileTest.RefusesSymbolicLinkDestination
+ 68/115 Test  #68: FileTest.RefusesSymbolicLinkDestination ........................................   Passed    0.09 sec
+        Start  69: FileTest.ReportsMissingDestinationDirectory
+ 69/115 Test  #69: FileTest.ReportsMissingDestinationDirectory ....................................   Passed    0.08 sec
+        Start  70: FileTest.SupportsSpacesInFilePath
+ 70/115 Test  #70: FileTest.SupportsSpacesInFilePath ..............................................   Passed    0.09 sec
+        Start  71: DisplayBook.ShowsAllFieldsAndAvailability
+ 71/115 Test  #71: DisplayBook.ShowsAllFieldsAndAvailability ......................................   Passed    0.08 sec
+        Start  72: DisplayBook.DistinguishesCheckedOutBooks
+ 72/115 Test  #72: DisplayBook.DistinguishesCheckedOutBooks .......................................   Passed    0.08 sec
+        Start  73: DisplayList.ExplainsEmptyLibrary
+ 73/115 Test  #73: DisplayList.ExplainsEmptyLibrary ...............................................   Passed    0.09 sec
+        Start  74: DisplayStats.CountsBothLoanStates
+ 74/115 Test  #74: DisplayStats.CountsBothLoanStates ..............................................   Passed    0.08 sec
+        Start  75: ConsoleTest.FindsExistingBook
+ 75/115 Test  #75: ConsoleTest.FindsExistingBook ..................................................   Passed    0.08 sec
+        Start  76: ConsoleTest.ReportsMissingBook
+ 76/115 Test  #76: ConsoleTest.ReportsMissingBook .................................................   Passed    0.09 sec
+        Start  77: ConsoleTest.ChecksOutBook
+ 77/115 Test  #77: ConsoleTest.ChecksOutBook ......................................................   Passed    0.08 sec
+        Start  78: ConsoleTest.RejectsRepeatedCheckout
+ 78/115 Test  #78: ConsoleTest.RejectsRepeatedCheckout ............................................   Passed    0.09 sec
+        Start  79: ConsoleTest.ReturnsBook
+ 79/115 Test  #79: ConsoleTest.ReturnsBook ........................................................   Passed    0.09 sec
+        Start  80: ConsoleTest.RejectsRepeatedReturn
+ 80/115 Test  #80: ConsoleTest.RejectsRepeatedReturn ..............................................   Passed    0.09 sec
+        Start  81: ConsoleTest.RemovesBook
+ 81/115 Test  #81: ConsoleTest.RemovesBook ........................................................   Passed    0.09 sec
+        Start  82: ConsoleTest.ListsRecords
+ 82/115 Test  #82: ConsoleTest.ListsRecords .......................................................   Passed    0.09 sec
+        Start  83: ConsoleTest.ShowsCounts
+ 83/115 Test  #83: ConsoleTest.ShowsCounts ........................................................   Passed    0.09 sec
+        Start  84: ConsoleTest.UnknownCommandDoesNotTerminateSession
+ 84/115 Test  #84: ConsoleTest.UnknownCommandDoesNotTerminateSession ..............................   Passed    0.08 sec
+        Start  85: ConsoleTest.InvalidIdDoesNotMutateState
+ 85/115 Test  #85: ConsoleTest.InvalidIdDoesNotMutateState ........................................   Passed    0.09 sec
+        Start  86: ConsoleTest.ExtraArgumentDoesNotMutateState
+ 86/115 Test  #86: ConsoleTest.ExtraArgumentDoesNotMutateState ....................................   Passed    0.09 sec
+        Start  87: ConsoleTest.EmptyLineIsHarmless
+ 87/115 Test  #87: ConsoleTest.EmptyLineIsHarmless ................................................   Passed    0.08 sec
+        Start  88: ConsoleTest.TrimsSurroundingWhitespace
+ 88/115 Test  #88: ConsoleTest.TrimsSurroundingWhitespace .........................................   Passed    0.09 sec
+        Start  89: ConsoleTest.QuitStopsSession
+ 89/115 Test  #89: ConsoleTest.QuitStopsSession ...................................................   Passed    0.08 sec
+        Start  90: ConsoleTest.QuitRejectsUnexpectedArgument
+ 90/115 Test  #90: ConsoleTest.QuitRejectsUnexpectedArgument ......................................   Passed    0.09 sec
+        Start  91: ConsoleTest.HelpListsExportCommand
+ 91/115 Test  #91: ConsoleTest.HelpListsExportCommand .............................................   Passed    0.09 sec
+        Start  92: ConsoleTest.EmptyExportPathReportsError
+ 92/115 Test  #92: ConsoleTest.EmptyExportPathReportsError ........................................   Passed    0.09 sec
+        Start  93: ConsoleTest.EndOfInputExitsCleanly
+ 93/115 Test  #93: ConsoleTest.EndOfInputExitsCleanly .............................................   Passed    0.08 sec
+        Start  94: ConsoleTest.QuitDoesNotExecuteLaterCommands
+ 94/115 Test  #94: ConsoleTest.QuitDoesNotExecuteLaterCommands ....................................   Passed    0.08 sec
+        Start  95: ConsoleTest.RecoversAfterInvalidInput
+ 95/115 Test  #95: ConsoleTest.RecoversAfterInvalidInput ..........................................   Passed    0.09 sec
+        Start  96: BadRows/InvalidBookRow.RejectsInvalidRecord/""
+ 96/115 Test  #96: BadRows/InvalidBookRow.RejectsInvalidRecord/"" .................................   Passed    0.09 sec
+        Start  97: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020"
+ 97/115 Test  #97: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020" ..............   Passed    0.09 sec
+        Start  98: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020,true,extra"
+ 98/115 Test  #98: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020,true,extra" ...   Passed    0.10 sec
+        Start  99: BadRows/InvalidBookRow.RejectsInvalidRecord/"0,Title,Author,2020,true"
+ 99/115 Test  #99: BadRows/InvalidBookRow.RejectsInvalidRecord/"0,Title,Author,2020,true" .........   Passed    0.09 sec
+        Start 100: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,,Author,2020,true"
+100/115 Test #100: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,,Author,2020,true" ..............   Passed    0.08 sec
+        Start 101: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,   ,2020,true"
+101/115 Test #101: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,   ,2020,true" ............   Passed    0.08 sec
+        Start 102: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,10000,true"
+102/115 Test #102: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,10000,true" ........   Passed    0.08 sec
+        Start 103: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020,yes"
+103/115 Test #103: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020,yes" ..........   Passed    0.08 sec
+        Start 104: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020,TRUE"
+104/115 Test #104: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,2020,TRUE" .........   Passed    0.08 sec
+        Start 105: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,20xx,true"
+105/115 Test #105: BadRows/InvalidBookRow.RejectsInvalidRecord/"1,Title,Author,20xx,true" .........   Passed    0.09 sec
+        Start 106: StrictInput/InvalidNumber.RejectsInvalidToken/""
+106/115 Test #106: StrictInput/InvalidNumber.RejectsInvalidToken/"" ...............................   Passed    0.09 sec
+        Start 107: StrictInput/InvalidNumber.RejectsInvalidToken/"0"
+107/115 Test #107: StrictInput/InvalidNumber.RejectsInvalidToken/"0" ..............................   Passed    0.09 sec
+        Start 108: StrictInput/InvalidNumber.RejectsInvalidToken/"-1"
+108/115 Test #108: StrictInput/InvalidNumber.RejectsInvalidToken/"-1" .............................   Passed    0.09 sec
+        Start 109: StrictInput/InvalidNumber.RejectsInvalidToken/"+2"
+109/115 Test #109: StrictInput/InvalidNumber.RejectsInvalidToken/"+2" .............................   Passed    0.09 sec
+        Start 110: StrictInput/InvalidNumber.RejectsInvalidToken/"12abc"
+110/115 Test #110: StrictInput/InvalidNumber.RejectsInvalidToken/"12abc" ..........................   Passed    0.09 sec
+        Start 111: StrictInput/InvalidNumber.RejectsInvalidToken/"1.5"
+111/115 Test #111: StrictInput/InvalidNumber.RejectsInvalidToken/"1.5" ............................   Passed    0.08 sec
+        Start 112: StrictInput/InvalidNumber.RejectsInvalidToken/" 2"
+112/115 Test #112: StrictInput/InvalidNumber.RejectsInvalidToken/" 2" .............................   Passed    0.08 sec
+        Start 113: StrictInput/InvalidNumber.RejectsInvalidToken/"2 "
+113/115 Test #113: StrictInput/InvalidNumber.RejectsInvalidToken/"2 " .............................   Passed    0.09 sec
+        Start 114: StrictInput/InvalidNumber.RejectsInvalidToken/"999999999999999999999999"
+114/115 Test #114: StrictInput/InvalidNumber.RejectsInvalidToken/"999999999999999999999999" .......   Passed    0.09 sec
+        Start 115: ApplicationIntegration
+115/115 Test #115: ApplicationIntegration .........................................................   Passed    1.57 sec
+
+100% tests passed out of 115
+
+Total Test time (real) =  11.35 sec

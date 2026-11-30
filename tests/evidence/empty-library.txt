@@ -1,0 +1,15 @@
+INPUT COMMANDS
+list
+stats
+quit
+
+STDOUT
+Library Inventory | 0 books loaded
+Type help for commands. Changes are in memory until you export.
+> The library is empty.
+> Total: 0 | Available: 0 | Checked out: 0
+> Goodbye.
+
+STDERR
+
+EXIT CODE: 0

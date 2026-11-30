@@ -1,0 +1,8 @@
+INPUT COMMANDS
+
+STDOUT
+
+STDERR
+Error: Line 3: Duplicate book ID
+
+EXIT CODE: 1

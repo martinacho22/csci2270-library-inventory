@@ -10,11 +10,11 @@
 3. Review the assistant-prepared demo. A personally narrated recording is the
    strongest way to show your understanding; the prepared demo is labeled as
    assistant-produced and must not be presented as your live explanation.
-4. Resolve access to the instructor repository, then push the existing history
-   without overwriting any instructor files. Course repository:
+4. Resolve course-repository access and push the existing history without
+   overwriting instructor files:
    https://github.com/cu-csci-2270-fall-2026/project-martinacho22
-   The invitation was accepted through GitHub, but authenticated reads/cloning
-   still returned 404. Do not assume the private backup is visible to your TA.
+   It returns 404 after invitation acceptance. The private backup is not
+   automatically visible to your TA.
 5. Put a grader-accessible repository link and video link into the submission PDF.
    Upload that PDF to Gradescope and verify the receipt. The draft packet is not
    proof of submission. The verified late acceptance cutoff is Nov 30, 2026,

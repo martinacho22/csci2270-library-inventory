@@ -15,7 +15,7 @@ The table uses O(n) records plus their text. This is a standard-library hash tab
 not a claim to have implemented the hash table itself.
 
 ## Implementation rules
-Use small, single-purpose functions and tests (under 10 nonblank body lines),
+Use small, single-purpose functions and tests (under 10 nonblank lines),
 descriptive names, const where appropriate, and comments explaining decisions.
 Use RAII and value types; no owning raw pointers. Keep failed operations
 non-destructive. Store actual incremental function-and-test commits.

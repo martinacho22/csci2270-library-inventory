@@ -1,0 +1,8 @@
+INPUT COMMANDS
+
+STDOUT
+
+STDERR
+Error: Line 2: Availability must be true or false
+
+EXIT CODE: 1

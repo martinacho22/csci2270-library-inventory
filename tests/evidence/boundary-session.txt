@@ -1,0 +1,27 @@
+INPUT COMMANDS
+find 9999
+checkout 1001
+checkout 1001
+return 1001
+return 1001
+checkout abc
+remove 1001 extra
+stats
+quit
+
+STDOUT
+Library Inventory | 30 books loaded
+Type help for commands. Changes are in memory until you export.
+> Book not found.
+> Checked out.
+> Book is already checked out.
+> Returned.
+> Book is already available.
+> Error: Expected a positive integer within int range
+> Error: Expected a positive integer within int range
+> Total: 30 | Available: 24 | Checked out: 6
+> Goodbye.
+
+STDERR
+
+EXIT CODE: 0
