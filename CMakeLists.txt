@@ -37,4 +37,8 @@ if(BUILD_TESTING)
   target_link_libraries(library_tests PRIVATE library_core GTest::gtest_main)
   include(GoogleTest)
   gtest_discover_tests(library_tests)
+  find_package(Python3 COMPONENTS Interpreter REQUIRED)
+  add_test(NAME ApplicationIntegration
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_test.py
+      $<TARGET_FILE:library_inventory>)
 endif()
