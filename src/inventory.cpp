@@ -1,4 +1,5 @@
 #include "inventory.h"
+#include <algorithm>
 
 namespace library {
 
@@ -33,6 +34,15 @@ LoanResult Inventory::returnBook(int id) {
 
 bool Inventory::remove(int id) {
     return books_.erase(id) != 0;
+}
+
+std::vector<Book> Inventory::list() const {
+    std::vector<Book> result;
+    for (const auto& entry : books_) result.push_back(entry.second);
+    // Hash iteration is unspecified; sorting makes output stable for users.
+    const auto byId = [](const Book& a, const Book& b) { return a.id < b.id; };
+    std::sort(result.begin(), result.end(), byId);
+    return result;
 }
 
 }  // namespace library
