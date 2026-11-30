@@ -31,4 +31,8 @@ LoanResult Inventory::returnBook(int id) {
     return LoanResult::Success;
 }
 
+bool Inventory::remove(int id) {
+    return books_.erase(id) != 0;
+}
+
 }  // namespace library

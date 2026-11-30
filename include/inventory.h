@@ -16,6 +16,7 @@ public:
     std::optional<Book> find(int id) const;
     LoanResult checkOut(int id);
     LoanResult returnBook(int id);
+    bool remove(int id);
     std::size_t size() const { return books_.size(); }
 
 private:

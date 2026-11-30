@@ -53,6 +53,31 @@ TEST(InventoryFind, ReportsMissingId) {
     EXPECT_FALSE(Inventory{}.find(999));
 }
 
+TEST(InventoryRemove, ReportsExistingBookRemoved) {
+    Inventory books;
+    books.add(sample);
+    EXPECT_TRUE(books.remove(1));
+}
+
+TEST(InventoryRemove, RemovedBookCannotBeFound) {
+    Inventory books;
+    books.add(sample);
+    books.remove(1);
+    EXPECT_FALSE(books.find(1));
+}
+
+TEST(InventoryRemove, ReportsMissingBook) {
+    Inventory books;
+    EXPECT_FALSE(books.remove(999));
+}
+
+TEST(InventoryRemove, AllowsReusingDeletedId) {
+    Inventory books;
+    books.add(sample);
+    books.remove(1);
+    EXPECT_TRUE(books.add(sample));
+}
+
 TEST(InventoryCheckout, SucceedsForAvailableBook) {
     Inventory books;
     books.add(sample);
