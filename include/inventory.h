@@ -13,6 +13,7 @@ enum class LoanResult { Success, NotFound, AlreadyCheckedOut, AlreadyAvailable }
 class Inventory {
 public:
     bool add(const Book& book);
+    std::optional<Book> find(int id) const;
     std::size_t size() const { return books_.size(); }
 
 private:

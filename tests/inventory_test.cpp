@@ -41,3 +41,29 @@ TEST(InventoryAdd, RejectsInvalidBook) {
     Inventory books;
     EXPECT_FALSE(books.add({0, "River Guide", "Sam Reed", 2020, true}));
 }
+
+TEST(InventoryFind, ReturnsMatchingBook) {
+    Inventory books;
+    books.add(sample);
+    ASSERT_TRUE(books.find(1));
+    EXPECT_EQ(books.find(1)->title, "River Guide");
+}
+
+TEST(InventoryFind, ReportsMissingId) {
+    EXPECT_FALSE(Inventory{}.find(999));
+}
+
+TEST(InventoryFind, DuplicateKeepsOriginalTitle) {
+    Inventory books;
+    books.add(sample);
+    books.add({1, "Replacement", "Someone Else", 2000, false});
+    EXPECT_EQ(books.find(1)->title, "River Guide");
+}
+
+TEST(InventoryFind, ReturnedCopyCannotMutateStoredBook) {
+    Inventory books;
+    books.add(sample);
+    auto copy = books.find(1);
+    copy->title = "Changed";
+    EXPECT_EQ(books.find(1)->title, "River Guide");
+}

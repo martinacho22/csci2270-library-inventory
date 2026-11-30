@@ -8,4 +8,11 @@ bool Inventory::add(const Book& book) {
     return books_.emplace(book.id, book).second;
 }
 
+std::optional<Book> Inventory::find(int id) const {
+    const auto found = books_.find(id);
+    if (found == books_.end()) return std::nullopt;
+    // Return a copy so callers cannot bypass the inventory's validation.
+    return found->second;
+}
+
 }  // namespace library
