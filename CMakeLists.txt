@@ -17,6 +17,8 @@ endif()
 add_library(library_core src/book.cpp src/inventory.cpp src/csv.cpp src/number.cpp
   src/files.cpp src/display.cpp src/console.cpp)
 target_include_directories(library_core PUBLIC include)
+add_executable(library_inventory src/main.cpp)
+target_link_libraries(library_inventory PRIVATE library_core)
 
 include(CTest)
 if(BUILD_TESTING)
