@@ -55,6 +55,35 @@ TEST(CsvBook, ReadsQuotedTitle) {
     EXPECT_EQ(parseBookRow("1,\"River, Guide\",Sam Reed,2020,true").title, "River, Guide");
 }
 
+TEST(CsvWrite, WritesHeaderForEmptyLibrary) {
+    std::ostringstream output;
+    writeCsv(Inventory{}, output);
+    EXPECT_EQ(output.str(), header);
+}
+
+TEST(CsvWrite, EscapesQuotesAndCommas) {
+    Inventory books;
+    books.add({1, "A, \"Book\"", "Author", 2020, true});
+    std::ostringstream output;
+    writeCsv(books, output);
+    EXPECT_EQ(output.str(), header + "1,\"A, \"\"Book\"\"\",\"Author\",2020,true\n");
+}
+
+TEST(CsvWrite, RoundTripPreservesCheckout) {
+    Inventory books;
+    books.add({1, "One", "Author", 2020, false});
+    std::ostringstream output;
+    writeCsv(books, output);
+    std::istringstream input(output.str());
+    EXPECT_FALSE(loadCsv(input).find(1)->available);
+}
+
+TEST(CsvWrite, ReportsFailedOutputStream) {
+    std::ostringstream output;
+    output.setstate(std::ios::badbit);
+    EXPECT_THROW(writeCsv(Inventory{}, output), std::runtime_error);
+}
+
 TEST(CsvLoad, LoadsEveryRecord) {
     std::istringstream input(header + firstRow + "2,Two,Author,2001,false\n");
     EXPECT_EQ(loadCsv(input).size(), 2U);

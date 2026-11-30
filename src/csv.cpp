@@ -3,6 +3,7 @@
 
 #include <stdexcept>
 #include <istream>
+#include <ostream>
 
 namespace library {
 namespace {
@@ -15,6 +16,17 @@ struct RowReader {
 };
 
 const std::string csvHeader = "id,title,author,year,available";
+
+std::string quoteField(const std::string& text) {
+    std::string result = "\"";
+    for (char c : text) result += (c == '"' ? std::string("\"\"") : std::string(1, c));
+    return result + '"';
+}
+
+void writeBook(const Book& book, std::ostream& output) {
+    output << book.id << ',' << quoteField(book.title) << ',' << quoteField(book.author)
+           << ',' << book.year << ',' << (book.available ? "true" : "false") << '\n';
+}
 
 std::string stripCarriageReturn(std::string line) {
     if (!line.empty() && line.back() == '\r') line.pop_back();
@@ -98,6 +110,13 @@ Inventory loadCsv(std::istream& input) {
     if (!input.eof()) throw std::runtime_error("Failed while reading CSV");
     // A result exists only after every row succeeds; partial loads cannot escape.
     return books;
+}
+
+void writeCsv(const Inventory& books, std::ostream& output) {
+    output << csvHeader << '\n';
+    for (const auto& book : books.list()) writeBook(book, output);
+    output.flush();
+    if (!output) throw std::runtime_error("Could not finish writing CSV");
 }
 
 }  // namespace library
