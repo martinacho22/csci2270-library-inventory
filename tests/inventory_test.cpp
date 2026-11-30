@@ -53,6 +53,31 @@ TEST(InventoryFind, ReportsMissingId) {
     EXPECT_FALSE(Inventory{}.find(999));
 }
 
+TEST(InventoryCheckout, SucceedsForAvailableBook) {
+    Inventory books;
+    books.add(sample);
+    EXPECT_EQ(books.checkOut(1), LoanResult::Success);
+}
+
+TEST(InventoryCheckout, MarksBookUnavailable) {
+    Inventory books;
+    books.add(sample);
+    books.checkOut(1);
+    EXPECT_FALSE(books.find(1)->available);
+}
+
+TEST(InventoryCheckout, RejectsRepeatedCheckout) {
+    Inventory books;
+    books.add(sample);
+    books.checkOut(1);
+    EXPECT_EQ(books.checkOut(1), LoanResult::AlreadyCheckedOut);
+}
+
+TEST(InventoryCheckout, ReportsMissingId) {
+    Inventory books;
+    EXPECT_EQ(books.checkOut(999), LoanResult::NotFound);
+}
+
 TEST(InventoryFind, DuplicateKeepsOriginalTitle) {
     Inventory books;
     books.add(sample);

@@ -15,4 +15,12 @@ std::optional<Book> Inventory::find(int id) const {
     return found->second;
 }
 
+LoanResult Inventory::checkOut(int id) {
+    auto found = books_.find(id);
+    if (found == books_.end()) return LoanResult::NotFound;
+    if (!found->second.available) return LoanResult::AlreadyCheckedOut;
+    found->second.available = false;
+    return LoanResult::Success;
+}
+
 }  // namespace library
