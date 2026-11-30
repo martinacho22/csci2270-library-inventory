@@ -9,9 +9,13 @@
 namespace library {
 namespace {
 
+struct FileCloser {
+    void operator()(std::FILE* file) const { std::fclose(file); }
+};
+
 void writeNewFile(const std::string& path, const std::string& contents) {
     // Exclusive creation refuses existing files, including symbolic links.
-    std::unique_ptr<std::FILE, decltype(&std::fclose)> file(std::fopen(path.c_str(), "wx"), std::fclose);
+    std::unique_ptr<std::FILE, FileCloser> file(std::fopen(path.c_str(), "wx"));
     if (!file) throw std::runtime_error("Cannot create new file (path may already exist): " + path);
     if (std::fwrite(contents.data(), 1, contents.size(), file.get()) != contents.size())
         throw std::runtime_error("Write failed; partial export may remain: " + path);

@@ -74,11 +74,17 @@ const std::unordered_map<std::string, Handler> handlers{
     {"list", showList}, {"stats", showStats}, {"help", showHelp}, {"find", showBook},
     {"checkout", checkOut}, {"return", returnBook}, {"remove", removeBook}, {"export", exportBooks}};
 
+std::string readArgument(std::istream& input) {
+    std::string argument;
+    std::getline(input, argument);
+    return trim(argument);
+}
+
 bool dispatch(Inventory& books, const std::string& line, std::ostream& output) {
     std::istringstream input(line);
-    std::string name, argument;
+    std::string name;
     if (!(input >> name)) return true;
-    std::getline(input, argument); argument = trim(argument);
+    const auto argument = readArgument(input);
     if (name == "quit") { requireNoArgument(argument); return false; }
     const auto handler = handlers.find(name);
     if (handler == handlers.end()) throw std::runtime_error("Unknown command. Type help.");
