@@ -17,6 +17,12 @@ struct RowReader {
 
 const std::string csvHeader = "id,title,author,year,available";
 
+bool parseAvailability(const std::string& text) {
+    if (text != "true" && text != "false")
+        throw std::runtime_error("Availability must be true or false");
+    return text == "true";
+}
+
 std::string quoteField(const std::string& text) {
     std::string result = "\"";
     for (char c : text) result += (c == '"' ? std::string("\"\"") : std::string(1, c));
@@ -93,14 +99,13 @@ std::vector<std::string> splitCsvRow(const std::string& line) {
 Book parseBookRow(const std::string& line) {
     const auto cells = splitCsvRow(line);
     if (cells.size() != 5) throw std::runtime_error("Expected exactly five columns");
-    if (cells[4] != "true" && cells[4] != "false")
-        throw std::runtime_error("Availability must be true or false");
     Book book{positiveInteger(cells[0]), cells[1], cells[2],
-              positiveInteger(cells[3]), cells[4] == "true"};
+              positiveInteger(cells[3]), parseAvailability(cells[4])};
     if (!validBook(book)) throw std::runtime_error("Invalid book fields or year");
     return book;
 }
 
+// A result exists only after every row succeeds; partial loads cannot escape.
 Inventory loadCsv(std::istream& input) {
     readHeader(input);
     Inventory books;
@@ -108,7 +113,6 @@ Inventory loadCsv(std::istream& input) {
     std::size_t number = 1;
     while (std::getline(input, line)) loadRow(books, line, ++number);
     if (!input.eof()) throw std::runtime_error("Failed while reading CSV");
-    // A result exists only after every row succeeds; partial loads cannot escape.
     return books;
 }
 
