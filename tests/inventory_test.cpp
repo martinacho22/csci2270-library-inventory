@@ -53,6 +53,31 @@ TEST(InventoryFind, ReportsMissingId) {
     EXPECT_FALSE(Inventory{}.find(999));
 }
 
+TEST(InventoryCount, EmptyLibraryHasNoAvailableBooks) {
+    EXPECT_EQ(Inventory{}.availableCount(), 0U);
+}
+
+TEST(InventoryCount, ExcludesCheckedOutBooks) {
+    Inventory books;
+    books.add(sample);
+    books.add({2, "Second", "Author", 2020, false});
+    EXPECT_EQ(books.availableCount(), 1U);
+}
+
+TEST(InventoryCount, ReflectsCheckout) {
+    Inventory books;
+    books.add(sample);
+    books.checkOut(1);
+    EXPECT_EQ(books.availableCount(), 0U);
+}
+
+TEST(InventoryCount, ReflectsReturn) {
+    Inventory books;
+    books.add({2, "Second", "Author", 2020, false});
+    books.returnBook(2);
+    EXPECT_EQ(books.availableCount(), 1U);
+}
+
 TEST(InventoryList, HandlesEmptyLibrary) {
     EXPECT_TRUE(Inventory{}.list().empty());
 }

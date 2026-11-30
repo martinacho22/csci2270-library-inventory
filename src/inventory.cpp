@@ -45,4 +45,9 @@ std::vector<Book> Inventory::list() const {
     return result;
 }
 
+std::size_t Inventory::availableCount() const {
+    const auto available = [](const auto& entry) { return entry.second.available; };
+    return std::count_if(books_.begin(), books_.end(), available);
+}
+
 }  // namespace library

@@ -18,6 +18,7 @@ public:
     LoanResult returnBook(int id);
     bool remove(int id);
     std::vector<Book> list() const;
+    std::size_t availableCount() const;
     std::size_t size() const { return books_.size(); }
 
 private:
