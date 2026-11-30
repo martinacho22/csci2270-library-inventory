@@ -15,7 +15,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 
 add_library(library_core src/book.cpp src/inventory.cpp src/csv.cpp src/number.cpp
-  src/files.cpp src/display.cpp)
+  src/files.cpp src/display.cpp src/console.cpp)
 target_include_directories(library_core PUBLIC include)
 
 include(CTest)
@@ -30,7 +30,8 @@ if(BUILD_TESTING)
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
   FetchContent_MakeAvailable(googletest)
   add_executable(library_tests tests/book_test.cpp tests/inventory_test.cpp
-    tests/csv_test.cpp tests/number_test.cpp tests/files_test.cpp tests/display_test.cpp)
+    tests/csv_test.cpp tests/number_test.cpp tests/files_test.cpp tests/display_test.cpp
+    tests/console_test.cpp)
   target_link_libraries(library_tests PRIVATE library_core GTest::gtest_main)
   include(GoogleTest)
   gtest_discover_tests(library_tests)
