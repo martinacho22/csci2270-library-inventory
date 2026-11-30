@@ -80,15 +80,20 @@ std::string readArgument(std::istream& input) {
     return trim(argument);
 }
 
+void callHandler(Inventory& books, const std::string& name,
+                 const std::string& argument, std::ostream& output) {
+    const auto handler = handlers.find(name);
+    if (handler == handlers.end()) throw std::runtime_error("Unknown command. Type help.");
+    handler->second(books, argument, output);
+}
+
 bool dispatch(Inventory& books, const std::string& line, std::ostream& output) {
     std::istringstream input(line);
     std::string name;
     if (!(input >> name)) return true;
     const auto argument = readArgument(input);
     if (name == "quit") { requireNoArgument(argument); return false; }
-    const auto handler = handlers.find(name);
-    if (handler == handlers.end()) throw std::runtime_error("Unknown command. Type help.");
-    handler->second(books, argument, output);
+    callHandler(books, name, argument, output);
     return true;
 }
 
