@@ -2,6 +2,7 @@
 #include "number.h"
 
 #include <stdexcept>
+#include <istream>
 
 namespace library {
 namespace {
@@ -12,6 +13,28 @@ struct RowReader {
     std::vector<std::string> fields{std::string{}};
     FieldMode mode = FieldMode::Start;
 };
+
+const std::string csvHeader = "id,title,author,year,available";
+
+std::string stripCarriageReturn(std::string line) {
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    return line;
+}
+
+void readHeader(std::istream& input) {
+    std::string header;
+    if (!std::getline(input, header) || stripCarriageReturn(header) != csvHeader)
+        throw std::runtime_error("Expected CSV header: " + csvHeader);
+}
+
+void loadRow(Inventory& books, const std::string& line, std::size_t number) {
+    try {
+        if (!books.add(parseBookRow(stripCarriageReturn(line))))
+            throw std::runtime_error("Duplicate book ID");
+    } catch (const std::runtime_error& error) {
+        throw std::runtime_error("Line " + std::to_string(number) + ": " + error.what());
+    }
+}
 
 void nextField(RowReader& row) {
     row.fields.emplace_back();
@@ -64,6 +87,17 @@ Book parseBookRow(const std::string& line) {
               positiveInteger(cells[3]), cells[4] == "true"};
     if (!validBook(book)) throw std::runtime_error("Invalid book fields or year");
     return book;
+}
+
+Inventory loadCsv(std::istream& input) {
+    readHeader(input);
+    Inventory books;
+    std::string line;
+    std::size_t number = 1;
+    while (std::getline(input, line)) loadRow(books, line, ++number);
+    if (!input.eof()) throw std::runtime_error("Failed while reading CSV");
+    // A result exists only after every row succeeds; partial loads cannot escape.
+    return books;
 }
 
 }  // namespace library

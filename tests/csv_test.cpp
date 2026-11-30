@@ -5,6 +5,11 @@
 
 using namespace library;
 
+namespace {
+const std::string header = "id,title,author,year,available\n";
+const std::string firstRow = "1,River Guide,Sam Reed,2020,true\n";
+}
+
 TEST(CsvFields, SplitsPlainFields) {
     EXPECT_EQ(splitCsvRow("a,b,c"), (std::vector<std::string>{"a", "b", "c"}));
 }
@@ -48,6 +53,57 @@ TEST(CsvBook, ReadsCheckedOutStatus) {
 
 TEST(CsvBook, ReadsQuotedTitle) {
     EXPECT_EQ(parseBookRow("1,\"River, Guide\",Sam Reed,2020,true").title, "River, Guide");
+}
+
+TEST(CsvLoad, LoadsEveryRecord) {
+    std::istringstream input(header + firstRow + "2,Two,Author,2001,false\n");
+    EXPECT_EQ(loadCsv(input).size(), 2U);
+}
+
+TEST(CsvLoad, AcceptsHeaderOnlyAsEmptyLibrary) {
+    std::istringstream input(header);
+    EXPECT_EQ(loadCsv(input).size(), 0U);
+}
+
+TEST(CsvLoad, RejectsEmptyFile) {
+    std::istringstream input("");
+    EXPECT_THROW(loadCsv(input), std::runtime_error);
+}
+
+TEST(CsvLoad, RejectsWrongHeader) {
+    std::istringstream input("id,author,title,year,available\n" + firstRow);
+    EXPECT_THROW(loadCsv(input), std::runtime_error);
+}
+
+TEST(CsvLoad, RejectsDuplicateId) {
+    std::istringstream input(header + firstRow + firstRow);
+    EXPECT_THROW(loadCsv(input), std::runtime_error);
+}
+
+TEST(CsvLoad, AcceptsWindowsLineEndings) {
+    std::istringstream input("id,title,author,year,available\r\n1,One,Author,2001,true\r\n");
+    EXPECT_EQ(loadCsv(input).size(), 1U);
+}
+
+TEST(CsvLoad, AcceptsLastRowWithoutNewline) {
+    std::istringstream input(header + "1,One,Author,2001,true");
+    EXPECT_EQ(loadCsv(input).size(), 1U);
+}
+
+TEST(CsvLoad, FailedLoadDoesNotReplaceExistingInventory) {
+    Inventory books;
+    books.add({7, "Keep", "Author", 2000, true});
+    std::istringstream input(header + firstRow + firstRow);
+    EXPECT_THROW(books = loadCsv(input), std::runtime_error);
+    EXPECT_TRUE(books.find(7));
+}
+
+TEST(CsvLoad, ErrorIdentifiesTheBadLine) {
+    std::istringstream input(header + firstRow + "bad\n");
+    try { loadCsv(input); FAIL() << "Expected malformed row to fail"; }
+    catch (const std::runtime_error& error) {
+        EXPECT_EQ(std::string(error.what()), "Line 3: Expected exactly five columns");
+    }
 }
 
 class InvalidBookRow : public testing::TestWithParam<const char*> {};
