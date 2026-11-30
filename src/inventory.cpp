@@ -23,4 +23,12 @@ LoanResult Inventory::checkOut(int id) {
     return LoanResult::Success;
 }
 
+LoanResult Inventory::returnBook(int id) {
+    auto found = books_.find(id);
+    if (found == books_.end()) return LoanResult::NotFound;
+    if (found->second.available) return LoanResult::AlreadyAvailable;
+    found->second.available = true;
+    return LoanResult::Success;
+}
+
 }  // namespace library
