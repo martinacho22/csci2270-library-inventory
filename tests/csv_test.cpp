@@ -37,3 +37,28 @@ TEST(CsvFields, RejectsQuoteInPlainField) {
 TEST(CsvFields, RejectsEmbeddedNewline) {
     EXPECT_THROW(splitCsvRow("\"a\nb\""), std::runtime_error);
 }
+
+TEST(CsvBook, ReadsAvailableStatus) {
+    EXPECT_TRUE(parseBookRow("1,River Guide,Sam Reed,2020,true").available);
+}
+
+TEST(CsvBook, ReadsCheckedOutStatus) {
+    EXPECT_FALSE(parseBookRow("1,River Guide,Sam Reed,2020,false").available);
+}
+
+TEST(CsvBook, ReadsQuotedTitle) {
+    EXPECT_EQ(parseBookRow("1,\"River, Guide\",Sam Reed,2020,true").title, "River, Guide");
+}
+
+class InvalidBookRow : public testing::TestWithParam<const char*> {};
+
+TEST_P(InvalidBookRow, RejectsInvalidRecord) {
+    EXPECT_THROW(parseBookRow(GetParam()), std::runtime_error);
+}
+
+INSTANTIATE_TEST_SUITE_P(BadRows, InvalidBookRow, testing::Values(
+    "", "1,Title,Author,2020", "1,Title,Author,2020,true,extra",
+    "0,Title,Author,2020,true", "1,,Author,2020,true",
+    "1,Title,   ,2020,true", "1,Title,Author,10000,true",
+    "1,Title,Author,2020,yes", "1,Title,Author,2020,TRUE",
+    "1,Title,Author,20xx,true"));

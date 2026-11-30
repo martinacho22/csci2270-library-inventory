@@ -1,4 +1,5 @@
 #include "csv.h"
+#include "number.h"
 
 #include <stdexcept>
 
@@ -52,6 +53,17 @@ std::vector<std::string> splitCsvRow(const std::string& line) {
     for (char c : line) readCharacter(row, c);
     if (row.mode == FieldMode::Quoted) throw std::runtime_error("Unclosed quoted field");
     return row.fields;
+}
+
+Book parseBookRow(const std::string& line) {
+    const auto cells = splitCsvRow(line);
+    if (cells.size() != 5) throw std::runtime_error("Expected exactly five columns");
+    if (cells[4] != "true" && cells[4] != "false")
+        throw std::runtime_error("Availability must be true or false");
+    Book book{positiveInteger(cells[0]), cells[1], cells[2],
+              positiveInteger(cells[3]), cells[4] == "true"};
+    if (!validBook(book)) throw std::runtime_error("Invalid book fields or year");
+    return book;
 }
 
 }  // namespace library
