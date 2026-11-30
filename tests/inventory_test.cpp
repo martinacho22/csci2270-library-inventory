@@ -89,8 +89,7 @@ TEST(InventoryList, SortsIdsRegardlessOfInsertionOrder) {
     books.add({3, "Three", "Author", 2020, true});
     const auto rows = books.list();
     ASSERT_EQ(rows.size(), 3U);
-    EXPECT_EQ((std::vector<int>{rows[0].id, rows[1].id, rows[2].id}),
-              (std::vector<int>{1, 3, 8}));
+    EXPECT_EQ((std::vector<int>{rows[0].id, rows[1].id, rows[2].id}), (std::vector<int>{1, 3, 8}));
 }
 
 TEST(InventoryRemove, ReportsExistingBookRemoved) {

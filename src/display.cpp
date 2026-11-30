@@ -2,6 +2,20 @@
 #include <ostream>
 
 namespace library {
+namespace {
+
+const char* helpText =
+    "Commands:\n"
+    "  list              List books in ID order\n"
+    "  find ID           Look up one book\n"
+    "  checkout ID       Check out an available book\n"
+    "  return ID         Return a checked-out book\n"
+    "  remove ID         Remove a record\n"
+    "  stats             Show availability counts\n"
+    "  export NEW_PATH   Save to a new CSV (spaces in path are allowed)\n"
+    "  help / quit       Show help / exit (unsaved changes are lost)\n";
+
+}  // namespace
 
 void printBook(const Book& book, std::ostream& output) {
     output << book.id << " | " << book.title << " | " << book.author << " | "
@@ -21,15 +35,7 @@ void printStats(const Inventory& books, std::ostream& output) {
 }
 
 void printHelp(std::ostream& output) {
-    output << "Commands:\n"
-           << "  list              List books in ID order\n"
-           << "  find ID           Look up one book\n"
-           << "  checkout ID       Check out an available book\n"
-           << "  return ID         Return a checked-out book\n"
-           << "  remove ID         Remove a record\n"
-           << "  stats             Show availability counts\n"
-           << "  export NEW_PATH   Save to a new CSV (spaces in path are allowed)\n"
-           << "  help / quit       Show help / exit (unsaved changes are lost)\n";
+    output << helpText;
 }
 
 }  // namespace library
