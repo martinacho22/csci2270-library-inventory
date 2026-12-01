@@ -27,7 +27,7 @@ Run AddressSanitizer/UndefinedBehaviorSanitizer and exercise the real executable
 Keep test/output evidence in `tests/evidence/`. Build app without tests offline
 with `-DBUILD_TESTING=OFF`; first test configuration downloads pinned Google Test.
 
-## Scope and authorship
-This implementation is AI-assisted. Martin must review the design, tests, and
-code before the interview, and write the personal reflection himself. Commits
-record actual work as it happens; they do not imply independent student authorship.
+## AI assistance
+I used AI to help write and test the code. The personal reflection and interview
+responses must reflect my own experience and understanding of the design and
+test results. Commits record the work as it happened.

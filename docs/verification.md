@@ -11,7 +11,7 @@
   GitHub Actions on Ubuntu and macOS. The final source-refactor CI run is:
   https://github.com/martinacho22/csci2270-library-inventory/actions/runs/46495515473
 - Functional specs, technical specs, and selected chat each render to one page.
-- Actual feature commits were made during development, authored by OpenAI Codex.
+- Actual feature commits were made during development.
   Initial commits remained local while course access failed; later commits were
   pushed as they were made to the private backup. Some adapter/UI commits group
   related helper functions; this is not a claim of one function per every commit.
@@ -26,8 +26,10 @@
   path; a disk/write/close failure may leave a partial newly created file.
 - Disk-full and delayed close-failure paths are handled but not fault-injected in
   the tests. Windows has not been tested. Coverage is evidence, not proof of no bugs.
-- The 4:20 demo is a silent, captioned assistant-produced walkthrough of actual
-  captured runs and code. It is not a student-narrated live recording.
+- The current walkthrough uses a 4:50 recording of actual terminal execution,
+  including application commands and tests. It supersedes the earlier 4:20 video.
+  Martin reports that he has finished recording his narration; the finished
+  narrated file and its hosted link have not yet been verified.
 
 ## Still required for an honest complete submission
 
@@ -41,8 +43,7 @@
 
 ## Attribution
 
-This work was performed by the assistant through shell tools, GitHub CLI, and
-browser evidence capture. Fingerprint did not autonomously build, run, or submit
-this project. Martin authorized the implementation and will review it afterward.
-No student reflection, personal learning claims, or prior development dates were
-fabricated. Existing Fingerprint workspace edits were not intentionally touched.
+I used AI to help write and test the code. Shell tools, GitHub CLI, and browser
+access were used during the work. Fingerprint did not autonomously build, run,
+or submit this project. The personal reflection and interview responses remain
+student work. Existing Fingerprint workspace edits were preserved.

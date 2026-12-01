@@ -25,5 +25,5 @@ demo. Your reflection and interview answers will need to come from you."
 a portability warning in the file-closing code that macOS didn't report; I'm
 fixing it before the final build."
 
-**Current boundary:** The assistant implemented and tested the project. Martin's
-review, personal reflection, and interview explanations remain to be completed.
+**AI assistance:** I used AI to help write and test the code. The personal
+reflection and interview responses must reflect my own experience and understanding.

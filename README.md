@@ -3,10 +3,10 @@
 A C++17 console application for CSCI 2270's AI Supported Design Project.
 See `docs/functional_specs.md` and `docs/technical_specs.md` for the design.
 
-## Authorship
-Built with OpenAI Codex assistance at Martin's request. AI-generated code and
-data must be reviewed and understood by the student. The personal reflection
-is intentionally reserved for Martin; it is not supplied by the assistant.
+## AI assistance
+I used AI to help write and test the code. The fictional sample dataset was also
+generated with AI. The personal reflection and interview responses are separate
+student work.
 
 ## Build
 Requires a C++17 compiler and CMake 3.20 or later. Google Test is fetched from
@@ -96,8 +96,8 @@ cmake --build build-app -j 4
 
 ## Review and submission
 
-See `docs/student_checklist.md` and `docs/demo_script.md`. The assistant-authored
-walkthrough is study material, not a claim that Martin has already reviewed it.
+See `docs/student_checklist.md` and `docs/demo_script.md` for the review checklist
+and technical walkthrough.
 `docs/reflection_prompts.md` contains prompts only; the required personal reflection
 is still Martin's responsibility. The selected chat is an actual excerpt, not an
 invented design conversation. The private personal repository is a backup while

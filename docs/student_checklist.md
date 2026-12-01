@@ -7,9 +7,9 @@
    Be candid about the assistant's role in implementation and verification.
 2. Write your own `docs/reflection.md` (half a page maximum). The assistant has
    supplied prompts but has not written a personal reflection for you.
-3. Review the assistant-prepared demo. A personally narrated recording is the
-   strongest way to show your understanding; the prepared demo is labeled as
-   assistant-produced and must not be presented as your live explanation.
+3. Check the completed narrated demo for clear audio, readable commands, and a
+   duration of 3-5 minutes. Martin reports that recording is finished; the final
+   file and grader-accessible video link still need verification.
 4. Resolve course-repository access and push the existing history without
    overwriting instructor files:
    https://github.com/cu-csci-2270-fall-2026/project-martinacho22
